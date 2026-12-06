@@ -82,6 +82,25 @@ body::-webkit-scrollbar {
   color: var(--chalk-white);
 }
 
+/* --- Keyboard Accessibility: Focus Indicator --- */
+:focus-visible {
+  outline: 2px solid var(--forest-green);
+  outline-offset: 3px;
+}
+
+/* --- Accessibility: Screen Reader Only Utility --- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* --- Layout Blueprint Utilities --- */
 .container {
   width: 100%;
@@ -1009,6 +1028,8 @@ section {
   font-size: 18px;
   font-weight: 700;
   color: var(--ink-black);
+  margin: 0;
+  line-height: inherit;
 }
 
 .service-row-desc {
@@ -1490,6 +1511,9 @@ section {
   gap: 32px;
   position: relative;
   width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 /* Horizontal Timeline Track Line */
@@ -1510,6 +1534,7 @@ section {
   gap: 20px;
   position: relative;
   flex: 1;
+  list-style: none;
 }
 
 .step-node {
@@ -2301,11 +2326,13 @@ section {
   max-height: 0;
   overflow: hidden;
   opacity: 0;
-  transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+  visibility: hidden;
+  transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease, visibility 0.5s;
 }
 
 .faq-more-wrapper.active {
   opacity: 1;
+  visibility: visible;
 }
 
 .faq-toggle-row {
@@ -3850,5 +3877,38 @@ section {
 
   .footer-social-nav {
     display: none !important;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION ACCESSIBILITY (prefers-reduced-motion: reduce)
+   Disables non-essential motion while preserving visibility & state clarity
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-block {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .revolving-bg-img {
+    animation: none !important;
+  }
+
+  .mouse-dot {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

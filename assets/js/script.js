@@ -58,24 +58,35 @@ function initAtmosphericTracker() {
  */
 function initScrollObserver() {
   const revealElements = document.querySelectorAll('.reveal-block');
+  if (!revealElements.length) return;
 
-  const options = {
-    root: null, // Viewport-relative
-    threshold: 0.08,
-    rootMargin: '0px 0px -40px 0px' // Trigger slightly before scrolling inside viewport
-  };
+  // Progressive enhancement fallback if IntersectionObserver is unavailable
+  if (!('IntersectionObserver' in window)) {
+    revealElements.forEach((el) => el.classList.add('active'));
+    return;
+  }
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-      }
+  try {
+    const options = {
+      root: null, // Viewport-relative
+      threshold: 0.08,
+      rootMargin: '0px 0px -40px 0px' // Trigger slightly before scrolling inside viewport
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, options);
+
+    revealElements.forEach((el) => {
+      observer.observe(el);
     });
-  }, options);
-
-  revealElements.forEach((el) => {
-    observer.observe(el);
-  });
+  } catch (e) {
+    revealElements.forEach((el) => el.classList.add('active'));
+  }
 }
 
 /**
@@ -290,7 +301,7 @@ function initContactForm() {
   function fallbackMailto(params) {
     const subject = `Website Inquiry from ${params.from_name || 'Anonymous'}`;
     const body = `Name: ${params.from_name}\nEmail: ${params.from_email || ''}\n\nMessage:\n${params.message}\n\nPage: ${location.href}`;
-    window.location.href = `mailto:digital@nest360.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:sham.digitalnest@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 }
 
@@ -311,11 +322,13 @@ function initMobileMenu() {
       overlay.classList.remove('active');
       trigger.classList.remove('active');
       overlay.setAttribute('aria-hidden', 'true');
+      trigger.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
     } else {
       overlay.classList.add('active');
       trigger.classList.add('active');
       overlay.setAttribute('aria-hidden', 'false');
+      trigger.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden'; // Lock background scrolling
     }
   };
@@ -330,22 +343,28 @@ function initMobileMenu() {
   // Close overlay on nav link selection
   links.forEach((link) => {
     link.addEventListener('click', () => {
-      overlay.classList.remove('active');
-      trigger.classList.remove('active');
-      overlay.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
+      if (overlay.classList.contains('active')) {
+        toggleMenu();
+      }
     });
   });
 
   // Close overlay on Inquire CTA selection
   if (inquireBtn) {
     inquireBtn.addEventListener('click', () => {
-      overlay.classList.remove('active');
-      trigger.classList.remove('active');
-      overlay.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
+      if (overlay.classList.contains('active')) {
+        toggleMenu();
+      }
     });
   }
+
+  // Close overlay on Escape key press
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('active')) {
+      toggleMenu();
+      trigger.focus();
+    }
+  });
 }
 
 /**
@@ -367,60 +386,186 @@ function initExternalLinks() {
 }
 
 /**
+ * Helper to manage background inert state when a modal is active
+ */
+function setBackgroundInert(isInert, modal) {
+  if (!modal) return;
+  const siblings = Array.from(document.body.children);
+  siblings.forEach(el => {
+    if (el !== modal && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE' && el.tagName !== 'NOSCRIPT') {
+      if (isInert) {
+        if (!el.hasAttribute('data-modal-inert-saved')) {
+          el.setAttribute('data-modal-inert-saved', el.hasAttribute('inert') ? 'true' : 'false');
+        }
+        el.inert = true;
+        el.setAttribute('inert', '');
+      } else {
+        const wasInert = el.getAttribute('data-modal-inert-saved');
+        if (wasInert === 'true') {
+          el.inert = true;
+          el.setAttribute('inert', '');
+        } else {
+          el.inert = false;
+          el.removeAttribute('inert');
+        }
+        el.removeAttribute('data-modal-inert-saved');
+      }
+    }
+  });
+}
+
+/**
  * 11. Premium Google Maps streetview iframe activation shield
- * Solves viewport hijacks and enables perfect cursor/scroll tracking
+ * Solves viewport hijacks, enables perfect cursor tracking, and provides fully accessible modal focus containment
  */
 function initIframeShields() {
   const containers = document.querySelectorAll('.iframe-embed-container');
   const modal = document.getElementById('spatial-tour-modal');
-  const modalIframe = modal ? modal.querySelector('.modal-iframe') : null;
-  const modalLabel = modal ? modal.querySelector('.modal-label') : null;
-  const closeBtn = modal ? modal.querySelector('.modal-close-btn') : null;
+  // Guard: if no embed containers exist (e.g. on portfolio page), do not attach competing modal handlers
+  if (!containers.length || !modal) return;
+
+  const modalIframe = modal.querySelector('.modal-iframe');
+  const modalLabel = modal.querySelector('.modal-label');
+  const closeBtn = modal.querySelector('.modal-close-btn');
+  let lastFocusedElement = null;
+
+  // Keydown listener for modal focus trap and escape dismissal
+  const handleModalKeydown = (e) => {
+    if (!modal.classList.contains('active-modal')) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeModal();
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const focusableSelectors = [
+        'a[href]',
+        'button:not([disabled])',
+        'textarea:not([disabled])',
+        'input:not([disabled])',
+        'select:not([disabled])',
+        '[tabindex]:not([tabindex="-1"])',
+        'iframe'
+      ].join(', ');
+
+      const focusables = Array.from(modal.querySelectorAll(focusableSelectors))
+        .filter(el => el.offsetParent !== null || el.getClientRects().length > 0);
+
+      if (focusables.length === 0) {
+        e.preventDefault();
+        return;
+      }
+
+      const firstFocusable = focusables[0];
+      const lastFocusable = focusables[focusables.length - 1];
+
+      if (e.shiftKey) {
+        // Shift + Tab: cycle to last if currently on first or focus escaped
+        if (document.activeElement === firstFocusable || !modal.contains(document.activeElement)) {
+          e.preventDefault();
+          lastFocusable.focus();
+        }
+      } else {
+        // Tab: cycle to first if currently on last or focus escaped
+        if (document.activeElement === lastFocusable || !modal.contains(document.activeElement)) {
+          e.preventDefault();
+          firstFocusable.focus();
+        }
+      }
+    }
+  };
+
+  const openModal = (embedUrl, label, triggerEl) => {
+    lastFocusedElement = triggerEl || document.activeElement;
+
+    if (modalIframe) {
+      modalIframe.setAttribute('src', embedUrl);
+    }
+    if (modalLabel && label) {
+      modalLabel.textContent = `Spatial Exhibition / ${label}`;
+    }
+    const fullscreenBtn = modal.querySelector('.modal-fullscreen-btn');
+    if (fullscreenBtn) {
+      fullscreenBtn.setAttribute('href', getDirectMapsUrl(embedUrl));
+    }
+
+    // Set background elements inert before opening modal
+    setBackgroundInert(true, modal);
+
+    modal.classList.add('active-modal');
+    modal.setAttribute('aria-hidden', 'false');
+    modal.inert = false;
+    modal.removeAttribute('inert');
+    document.body.style.overflow = 'hidden';
+
+    // Attach focus containment trap
+    document.addEventListener('keydown', handleModalKeydown);
+
+    if (closeBtn) {
+      closeBtn.focus();
+    }
+  };
+
+  const closeModal = () => {
+    modal.classList.remove('active-modal');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+
+    // Remove focus trap listener
+    document.removeEventListener('keydown', handleModalKeydown);
+
+    // Restore background elements to non-inert
+    setBackgroundInert(false, modal);
+
+    if (modalIframe) {
+      modalIframe.setAttribute('src', '');
+    }
+    const fullscreenBtn = modal.querySelector('.modal-fullscreen-btn');
+    if (fullscreenBtn) {
+      fullscreenBtn.setAttribute('href', '#');
+    }
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+      lastFocusedElement.focus();
+    }
+  };
 
   containers.forEach(container => {
     const shield = container.querySelector('.iframe-interaction-shield');
     const embedUrl = container.getAttribute('data-src');
-    const label = container.closest('.viewport-item').querySelector('.chrome-label')?.textContent;
+    const label = container.closest('.viewport-item')?.querySelector('.chrome-label')?.textContent;
 
     if (!shield || !embedUrl) return;
 
-    // Launch widescreen modal and inject URL dynamically on-demand
+    // Ensure keyboard accessibility on viewport shields
+    if (!shield.hasAttribute('role')) shield.setAttribute('role', 'button');
+    if (!shield.hasAttribute('tabindex')) shield.setAttribute('tabindex', '0');
+    if (!shield.hasAttribute('aria-label')) {
+      shield.setAttribute('aria-label', `Open interactive 360 tour: ${label || 'view'}`);
+    }
+
     shield.addEventListener('click', () => {
-      if (modal && modalIframe) {
-        modalIframe.setAttribute('src', embedUrl);
-        if (modalLabel && label) {
-          modalLabel.textContent = `Spatial Exhibition / ${label}`;
-        }
-        const fullscreenBtn = modal.querySelector('.modal-fullscreen-btn');
-        if (fullscreenBtn) {
-          fullscreenBtn.setAttribute('href', getDirectMapsUrl(embedUrl));
-        }
-        modal.classList.add('active-modal');
-        modal.setAttribute('aria-hidden', 'false');
+      openModal(embedUrl, label, shield);
+    });
+
+    shield.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openModal(embedUrl, label, shield);
       }
     });
   });
 
-  // Handle close
-  if (modal && closeBtn) {
-    const closeModal = () => {
-      modal.classList.remove('active-modal');
-      modal.setAttribute('aria-hidden', 'true');
-      if (modalIframe) {
-        modalIframe.setAttribute('src', '');
-      }
-      const fullscreenBtn = modal.querySelector('.modal-fullscreen-btn');
-      if (fullscreenBtn) {
-        fullscreenBtn.setAttribute('href', '#');
-      }
-    };
+  if (closeBtn) {
     closeBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        closeModal();
-      }
-    });
   }
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
 }
 
 /**
@@ -523,6 +668,11 @@ function initFaqAccordion() {
   const toggleBtn = document.getElementById('faq-toggle-more-btn');
   const moreWrapper = document.getElementById('faq-more-wrapper');
   if (toggleBtn && moreWrapper) {
+    // Synchronize initial inert state with collapsed state
+    if (!moreWrapper.classList.contains('active')) {
+      moreWrapper.inert = true;
+      moreWrapper.setAttribute('inert', '');
+    }
     toggleBtn.addEventListener('click', () => {
       const isShowing = moreWrapper.classList.contains('active');
       if (isShowing) {
@@ -534,14 +684,16 @@ function initFaqAccordion() {
         moreWrapper.style.opacity = '0';
         toggleBtn.textContent = 'Show More Questions';
         toggleBtn.setAttribute('aria-expanded', 'false');
-        moreWrapper.setAttribute('aria-hidden', 'true');
+        moreWrapper.inert = true;
+        moreWrapper.setAttribute('inert', '');
       } else {
+        moreWrapper.inert = false;
+        moreWrapper.removeAttribute('inert');
         moreWrapper.classList.add('active');
         moreWrapper.style.maxHeight = moreWrapper.scrollHeight + 'px';
         moreWrapper.style.opacity = '1';
         toggleBtn.textContent = 'Show Less Questions';
         toggleBtn.setAttribute('aria-expanded', 'true');
-        moreWrapper.setAttribute('aria-hidden', 'false');
         // Set height to none after transition to allow child accordions to expand freely
         setTimeout(() => {
           if (moreWrapper.classList.contains('active')) {

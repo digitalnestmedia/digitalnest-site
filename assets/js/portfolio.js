@@ -55,20 +55,170 @@ function initPortfolioFilters() {
 }
 
 /**
- * 2. Dedicated Modal Loader for Customized Virtual Tours
+ * Helper to manage background inert state when portfolio modal is active
+ */
+function setPortfolioBackgroundInert(isInert, modal) {
+  if (!modal) return;
+  const siblings = Array.from(document.body.children);
+  siblings.forEach(el => {
+    if (el !== modal && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE' && el.tagName !== 'NOSCRIPT') {
+      if (isInert) {
+        if (!el.hasAttribute('data-modal-inert-saved')) {
+          el.setAttribute('data-modal-inert-saved', el.hasAttribute('inert') ? 'true' : 'false');
+        }
+        el.inert = true;
+        el.setAttribute('inert', '');
+      } else {
+        const wasInert = el.getAttribute('data-modal-inert-saved');
+        if (wasInert === 'true') {
+          el.inert = true;
+          el.setAttribute('inert', '');
+        } else {
+          el.inert = false;
+          el.removeAttribute('inert');
+        }
+        el.removeAttribute('data-modal-inert-saved');
+      }
+    }
+  });
+}
+
+/**
+ * 2. Dedicated Modal Loader for Customized Virtual Tours with Focus Containment
  */
 function initPortfolioModal() {
   const modal = document.getElementById('spatial-tour-modal');
-  const modalIframe = modal ? modal.querySelector('.modal-iframe') : null;
-  const modalLabel = modal ? modal.querySelector('.modal-label') : null;
-  const closeBtn = modal ? modal.querySelector('.modal-close-btn') : null;
+  if (!modal) return;
 
-  if (!modal || !modalIframe) return;
+  const modalIframe = modal.querySelector('.modal-iframe');
+  const modalLabel = modal.querySelector('.modal-label');
+  const closeBtn = modal.querySelector('.modal-close-btn');
+  let lastFocusedElement = null;
+
+  // Keydown listener for modal focus trap and escape dismissal
+  const handleModalKeydown = (e) => {
+    if (!modal.classList.contains('active-modal')) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeModal();
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const focusableSelectors = [
+        'a[href]',
+        'button:not([disabled])',
+        'textarea:not([disabled])',
+        'input:not([disabled])',
+        'select:not([disabled])',
+        '[tabindex]:not([tabindex="-1"])',
+        'iframe'
+      ].join(', ');
+
+      const focusables = Array.from(modal.querySelectorAll(focusableSelectors))
+        .filter(el => el.offsetParent !== null || el.getClientRects().length > 0);
+
+      if (focusables.length === 0) {
+        e.preventDefault();
+        return;
+      }
+
+      const firstFocusable = focusables[0];
+      const lastFocusable = focusables[focusables.length - 1];
+
+      if (e.shiftKey) {
+        // Shift + Tab: cycle to last if currently on first or focus escaped
+        if (document.activeElement === firstFocusable || !modal.contains(document.activeElement)) {
+          e.preventDefault();
+          lastFocusable.focus();
+        }
+      } else {
+        // Tab: cycle to first if currently on last or focus escaped
+        if (document.activeElement === lastFocusable || !modal.contains(document.activeElement)) {
+          e.preventDefault();
+          firstFocusable.focus();
+        }
+      }
+    }
+  };
+
+  const openModal = (embedUrl, title, categoryLabel, directMapsUrl, triggerEl) => {
+    lastFocusedElement = triggerEl || document.activeElement;
+
+    if (modalIframe) {
+      modalIframe.setAttribute('src', embedUrl);
+    }
+    if (modalLabel && title) {
+      modalLabel.textContent = `${categoryLabel} Exhibition / ${title}`;
+    }
+
+    const fullscreenBtn = modal.querySelector('.modal-fullscreen-btn');
+    if (fullscreenBtn) {
+      fullscreenBtn.setAttribute('href', directMapsUrl || getDirectMapsUrl(embedUrl));
+    }
+
+    // Set background elements inert before opening modal
+    setPortfolioBackgroundInert(true, modal);
+
+    modal.classList.add('active-modal');
+    modal.setAttribute('aria-hidden', 'false');
+    modal.inert = false;
+    modal.removeAttribute('inert');
+    document.body.style.overflow = 'hidden'; // Lock background scrolling
+
+    // Attach focus containment trap
+    document.addEventListener('keydown', handleModalKeydown);
+
+    if (closeBtn) {
+      closeBtn.focus();
+    }
+  };
+
+  const closeModal = () => {
+    modal.classList.remove('active-modal');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = ''; // Restore scrolling
+
+    // Remove focus trap listener
+    document.removeEventListener('keydown', handleModalKeydown);
+
+    // Restore background elements to non-inert
+    setPortfolioBackgroundInert(false, modal);
+
+    if (modalIframe) {
+      modalIframe.setAttribute('src', '');
+    }
+    const fullscreenBtn = modal.querySelector('.modal-fullscreen-btn');
+    if (fullscreenBtn) {
+      fullscreenBtn.setAttribute('href', '#');
+    }
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+      lastFocusedElement.focus();
+    }
+  };
 
   // Select all interactive launchers
   const launchers = document.querySelectorAll('.btn-open-tour, .card-viewport-shield');
 
   launchers.forEach(launcher => {
+    // If it's a shield div, ensure keyboard accessibility
+    if (launcher.classList.contains('card-viewport-shield')) {
+      if (!launcher.hasAttribute('role')) launcher.setAttribute('role', 'button');
+      if (!launcher.hasAttribute('tabindex')) launcher.setAttribute('tabindex', '0');
+      const title = launcher.getAttribute('data-title') || 'Virtual Tour';
+      if (!launcher.hasAttribute('aria-label')) {
+        launcher.setAttribute('aria-label', `Explore ${title} Custom Tour`);
+      }
+
+      launcher.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          launcher.click();
+        }
+      });
+    }
+
     launcher.addEventListener('click', (e) => {
       e.preventDefault();
 
@@ -91,54 +241,21 @@ function initPortfolioModal() {
 
       if (!embedUrl) return;
 
-      // Inject details, show modal
-      modalIframe.setAttribute('src', embedUrl);
-      if (modalLabel && title) {
-        modalLabel.textContent = `${categoryLabel} Exhibition / ${title}`;
-      }
-
-      const fullscreenBtn = modal.querySelector('.modal-fullscreen-btn');
-      if (fullscreenBtn) {
-        const directMapsUrl = launcher.getAttribute('data-maps-url');
-        fullscreenBtn.setAttribute('href', directMapsUrl || getDirectMapsUrl(embedUrl));
-      }
-
-      modal.classList.add('active-modal');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden'; // Lock background scrolling
+      const directMapsUrl = launcher.getAttribute('data-maps-url');
+      openModal(embedUrl, title, categoryLabel, directMapsUrl, launcher);
     });
   });
 
   // Handle Close Action
   if (closeBtn) {
-    const closeModal = () => {
-      modal.classList.remove('active-modal');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = ''; // Restore scrolling
-      if (modalIframe) {
-        modalIframe.setAttribute('src', '');
-      }
-      const fullscreenBtn = modal.querySelector('.modal-fullscreen-btn');
-      if (fullscreenBtn) {
-        fullscreenBtn.setAttribute('href', '#');
-      }
-    };
-
     closeBtn.addEventListener('click', closeModal);
-
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        closeModal();
-      }
-    });
-
-    // Close on ESC key press
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('active-modal')) {
-        closeModal();
-      }
-    });
   }
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
 }
 
 /**

@@ -22,48 +22,121 @@
   <meta name="keywords"
     content="virtual tours archive, portfolio, 360 showcase, digital mapping, reality capture, Real Estate tour, Education virtual tour, Spa virtual tour, showroom tour, DigitalNest">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://digitalnest360.com/portfolio.html">
+  <link rel="canonical" href="https://digitalnest.media/portfolio.html">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://digitalnest360.com/portfolio.html">
+  <meta property="og:url" content="https://digitalnest.media/portfolio.html">
   <meta property="og:title" content="DigitalNest | Immersive 360° Virtual Tours Portfolio">
   <meta property="og:description"
     content="Browse our high-fidelity virtual tours and cinematic reality captures across various business categories.">
-  <meta property="og:image" content="https://digitalnest360.com/assets/images/cover.png">
+  <meta property="og:image" content="https://digitalnest.media/assets/images/cover.png">
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://digitalnest360.com/portfolio.html">
+  <meta property="twitter:url" content="https://digitalnest.media/portfolio.html">
   <meta property="twitter:title" content="DigitalNest | Immersive 360° Virtual Tours Portfolio">
   <meta property="twitter:description"
     content="Browse our high-fidelity virtual tours and cinematic reality captures across various business categories.">
-  <meta property="twitter:image" content="https://digitalnest360.com/assets/images/cover.png">
+  <meta property="twitter:image" content="https://digitalnest.media/assets/images/cover.png">
 
   <!-- Performance Optimization: Preload Critical Logo -->
-  <link rel="preload" as="image" href="assets/images/logo.png">
+  <link rel="preload" as="image" href="assets/images/logo.webp" type="image/webp">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="48x48" href="assets/images/favicon-48x48.png">
 
   <!-- CSS Stylesheets -->
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/portfolio.css">
+  <noscript>
+    <style>
+      .reveal-block {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    </style>
+  </noscript>
 
-  <!-- Structured Data / JSON-LD for Local SEO -->
+  <!-- Structured Data / JSON-LD for Local SEO & Knowledge Graph -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "DigitalNest Immersive Space Portfolio",
-    "url": "https://digitalnest360.com/portfolio.html",
-    "description": "A collection of cinematic 360° virtual tours and spatial showcases developed by DigitalNest.",
-    "provider": {
-      "@type": "ProfessionalService",
-      "name": "DigitalNest",
-      "url": "https://digitalnest360.com/",
-      "logo": "https://digitalnest360.com/assets/images/logo.png"
-    }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://digitalnest.media/#website",
+        "url": "https://digitalnest.media/",
+        "name": "DigitalNest",
+        "alternateName": "Digital Nest",
+        "description": "Professional 360° virtual tours and immersive digital experiences for physical spaces.",
+        "publisher": {
+          "@id": "https://digitalnest.media/#organization"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://digitalnest.media/portfolio.html#webpage",
+        "url": "https://digitalnest.media/portfolio.html",
+        "name": "DigitalNest | Immersive 360° Virtual Tours Portfolio",
+        "isPartOf": {
+          "@id": "https://digitalnest.media/#website"
+        },
+        "description": "Browse our high-fidelity virtual tours and cinematic reality captures across various business categories.",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://digitalnest.media/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Portfolio",
+              "item": "https://digitalnest.media/portfolio.html"
+            }
+          ]
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://digitalnest.media/portfolio.html#collection",
+        "url": "https://digitalnest.media/portfolio.html",
+        "name": "DigitalNest Immersive Space Portfolio",
+        "description": "A collection of cinematic 360° virtual tours and spatial showcases developed by DigitalNest.",
+        "isPartOf": {
+          "@id": "https://digitalnest.media/#website"
+        },
+        "about": {
+          "@id": "https://digitalnest.media/#organization"
+        },
+        "provider": {
+          "@id": "https://digitalnest.media/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://digitalnest.media/#organization",
+        "name": "DigitalNest",
+        "alternateName": "Digital Nest",
+        "url": "https://digitalnest.media/",
+        "logo": "https://digitalnest.media/assets/images/logo.png",
+        "telephone": "+919423493101",
+        "email": "sham.digitalnest@gmail.com",
+        "sameAs": [
+          "https://www.facebook.com/share/18Sb5RmuLD/",
+          "https://www.instagram.com/digitalnest.360/",
+          "https://www.linkedin.com/company/digitalnest-360/"
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -84,7 +157,7 @@
 
   <!-- Isolated Logo Graphic to prevent mix-blend-mode inversion -->
   <a href="index.html" class="fixed-site-logo">
-    <img src="assets/images/logo.png" alt="DigitalNest Logo" class="logo-image">
+    <img src="assets/images/logo.webp" alt="DigitalNest Logo" class="logo-image" width="300" height="235">
   </a>
 
   <!-- Minimalist Site Header -->
@@ -93,7 +166,7 @@
       <span class="logo-text">Digital<span class="editorial-accent">Nest</span></span>
     </a>
 
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="Main Navigation">
       <a href="index.html#about" class="nav-link" id="nav-link-studio">Studio</a>
       <a href="index.html#services" class="nav-link" id="nav-link-services">Services</a>
       <a href="index.html#benefits" class="nav-link" id="nav-link-benefits">Benefits</a>
@@ -107,7 +180,7 @@
     <a href="index.html#contact" class="btn-chrome" id="header-inquire-btn">Inquire</a>
 
     <!-- Mobile Menu Trigger -->
-    <button class="mobile-menu-trigger" aria-label="Toggle Navigation Menu" id="mobile-menu-trigger">
+    <button class="mobile-menu-trigger" aria-label="Toggle Navigation Menu" id="mobile-menu-trigger" aria-expanded="false" aria-controls="mobile-menu-overlay">
       <span class="bar"></span>
       <span class="bar"></span>
       <span class="bar"></span>
@@ -115,13 +188,13 @@
   </header>
 
   <!-- Mobile Menu Overlay -->
-  <div class="mobile-menu-overlay" aria-hidden="true">
+  <div class="mobile-menu-overlay" id="mobile-menu-overlay" aria-hidden="true">
     <button class="mobile-menu-close" aria-label="Close Navigation Menu" id="mobile-menu-close">
       <span class="close-bar"></span>
       <span class="close-bar"></span>
     </button>
     <div class="mobile-menu-inner">
-      <nav class="mobile-nav-links">
+      <nav class="mobile-nav-links" aria-label="Mobile Navigation">
         <a href="index.html#about" class="mobile-nav-link" id="mobile-nav-link-studio">Studio</a>
         <a href="index.html#services" class="mobile-nav-link" id="mobile-nav-link-services">Services</a>
         <a href="index.html#benefits" class="mobile-nav-link" id="mobile-nav-link-benefits">Benefits</a>
@@ -156,6 +229,7 @@
     <!-- 2. GALLERY SECTION -->
     <section class="portfolio-gallery">
       <div class="container">
+        <h2 class="sr-only">Interactive Spatial Projects Archive</h2>
 
         <div class="portfolio-filters-wrapper reveal-block">
           <div class="portfolio-filters">
@@ -190,12 +264,12 @@
                   <div class="spatial-crosshair t-r"></div>
                   <div class="spatial-crosshair b-l"></div>
                   <div class="spatial-crosshair b-r"></div>
-                  <img src="tours/SNEH%20RESORT/thumbnail.png" alt="Sneh Ressort Virtual Tour Preview"
-                    loading="lazy" decoding="async">
+                  <img src="assets/images/portfolio/sneh-resort.webp" alt="Sneh Ressort Virtual Tour Preview"
+                    width="600" height="338" loading="lazy" decoding="async">
                 </div>
 
                 <!-- Active Interaction Shield -->
-                <div class="card-viewport-shield" data-src="tours/SNEH%20RESORT/index.htm"
+                <div class="card-viewport-shield" data-src="tours/SnehResort/index.htm"
                   data-title="Sneh Ressort">
                   <div class="shield-instruction">
                     <span class="material-symbols-outlined shield-icon">gesture</span>
@@ -214,7 +288,7 @@
                 An expansive 360° virtual walkthrough of Sneh Ressort in Pune. Step inside to explore luxury suite accommodations, scenic tent stays, sparkling poolside areas, sprawling party lawns, and family entertainment zones.
               </p>
               <div class="card-actions">
-                <button class="btn-card-primary btn-open-tour" data-src="tours/SNEH%20RESORT/index.htm"
+                <button class="btn-card-primary btn-open-tour" data-src="tours/SnehResort/index.htm"
                   data-title="Sneh Ressort">
                   Custom Tour
                 </button>
@@ -238,8 +312,8 @@
                   <div class="spatial-crosshair t-r"></div>
                   <div class="spatial-crosshair b-l"></div>
                   <div class="spatial-crosshair b-r"></div>
-                  <img src="tours/klayschool/thumbnail.png" alt="Klay Pre-School Virtual Tour Preview"
-                    loading="lazy" decoding="async">
+                  <img src="assets/images/portfolio/klayschool.webp" alt="Klay Pre-School Virtual Tour Preview"
+                    width="600" height="338" loading="lazy" decoding="async">
                 </div>
 
                 <!-- Active Interaction Shield -->
@@ -292,8 +366,8 @@
                   <div class="spatial-crosshair t-r"></div>
                   <div class="spatial-crosshair b-l"></div>
                   <div class="spatial-crosshair b-r"></div>
-                  <img src="tours/rsv3/thumbnail.png" alt="Rising Spaces-Dhamne Layout Tour Preview"
-                    loading="lazy" decoding="async">
+                  <img src="assets/images/portfolio/rsv3.webp" alt="Rising Spaces-Dhamne Layout Tour Preview"
+                    width="600" height="338" loading="lazy" decoding="async">
                 </div>
 
                 <!-- Active Interaction Shield -->
@@ -340,8 +414,8 @@
                   <div class="spatial-crosshair t-r"></div>
                   <div class="spatial-crosshair b-l"></div>
                   <div class="spatial-crosshair b-r"></div>
-                  <img src="tours/ROYAL%20KEYS/thumbnail.png" alt="Royal Keys - Sample Flat Virtual Tour Preview"
-                    loading="lazy" decoding="async">
+                  <img src="assets/images/portfolio/royal-keys.webp" alt="Royal Keys - Sample Flat Virtual Tour Preview"
+                    width="600" height="338" loading="lazy" decoding="async">
                 </div>
 
                 <!-- Active Interaction Shield -->
@@ -394,8 +468,8 @@
                   <div class="spatial-crosshair t-r"></div>
                   <div class="spatial-crosshair b-l"></div>
                   <div class="spatial-crosshair b-r"></div>
-                  <img src="assets/images/Ahinsa_Pano.jpg" alt="Ahinsa Institute of Ayurveda Library Tour Preview"
-                    loading="lazy" decoding="async">
+                  <img src="assets/images/Ahinsa_Pano.webp" alt="Ahinsa Institute of Ayurveda Library Tour Preview"
+                    width="1024" height="512" loading="lazy" decoding="async">
                 </div>
 
                 <!-- Active Interaction Shield -->
@@ -449,7 +523,7 @@
                   <div class="spatial-crosshair t-r"></div>
                   <div class="spatial-crosshair b-l"></div>
                   <div class="spatial-crosshair b-r"></div>
-                  <img src="assets/images/Kashima_Pano.jpg" alt="Kashima Spa Room Tour Preview" loading="lazy"
+                  <img src="assets/images/Kashima_Pano_preview.webp" alt="Kashima Spa Room Tour Preview" width="1024" height="512" loading="lazy"
                     decoding="async">
                 </div>
 
@@ -503,8 +577,8 @@
                   <div class="spatial-crosshair t-r"></div>
                   <div class="spatial-crosshair b-l"></div>
                   <div class="spatial-crosshair b-r"></div>
-                  <img src="assets/images/Rajlaxmi_Pano.jpg" alt="Rajlaxmi Tiles & Granite Showroom Preview"
-                    loading="lazy" decoding="async">
+                  <img src="assets/images/Rajlaxmi_Pano.webp" alt="Rajlaxmi Tiles & Granite Showroom Preview"
+                    width="1024" height="512" loading="lazy" decoding="async">
                 </div>
 
                 <!-- Active Interaction Shield -->
@@ -557,7 +631,7 @@
                   <div class="spatial-crosshair t-r"></div>
                   <div class="spatial-crosshair b-l"></div>
                   <div class="spatial-crosshair b-r"></div>
-                  <img src="tours/3bhk%20sample%20flat/thumbnail.png" alt="3BHK Premium Flat with Terrace Amenities Tour Preview" loading="lazy"
+                  <img src="assets/images/portfolio/3bhk-sample-flat.webp" alt="3BHK Premium Flat with Terrace Amenities Tour Preview" width="600" height="338" loading="lazy"
                     decoding="async">
                 </div>
 
@@ -605,8 +679,8 @@
                   <div class="spatial-crosshair t-r"></div>
                   <div class="spatial-crosshair b-l"></div>
                   <div class="spatial-crosshair b-r"></div>
-                  <img src="assets/images/hotel_city_center.jpg" alt="Hotel City Center Room Preview"
-                    loading="lazy" decoding="async">
+                  <img src="assets/images/hotel_city_center.webp" alt="Hotel City Center Room Preview"
+                    width="1024" height="512" loading="lazy" decoding="async">
                 </div>
 
                 <!-- Active Interaction Shield -->
@@ -653,7 +727,7 @@
                   <div class="spatial-crosshair t-r"></div>
                   <div class="spatial-crosshair b-l"></div>
                   <div class="spatial-crosshair b-r"></div>
-                  <img src="tours/balaji/thumbnail.png" alt="Balaji Lawns Event Showcase Preview" loading="lazy"
+                  <img src="assets/images/portfolio/balaji.webp" alt="Balaji Lawns Event Showcase Preview" width="600" height="338" loading="lazy"
                     decoding="async">
                 </div>
 
@@ -701,8 +775,8 @@
                   <div class="spatial-crosshair t-r"></div>
                   <div class="spatial-crosshair b-l"></div>
                   <div class="spatial-crosshair b-r"></div>
-                  <img src="tours/ahinsa%20hospital/thumbnail.png"
-                    alt="Dr. Ratansing Munot Ayurvedic Hospital Tour Preview" loading="lazy" decoding="async">
+                  <img src="assets/images/portfolio/ahinsa-hospital.webp"
+                    alt="Dr. Ratansing Munot Ayurvedic Hospital Tour Preview" width="600" height="338" loading="lazy" decoding="async">
                 </div>
 
                 <!-- Active Interaction Shield -->
@@ -756,8 +830,8 @@
                   <div class="spatial-crosshair t-r"></div>
                   <div class="spatial-crosshair b-l"></div>
                   <div class="spatial-crosshair b-r"></div>
-                  <img src="tours/vimal%20shrushti%20shd/thumbnail.png" alt="Vimal Shrushti Plotting Layout Tour Preview"
-                    loading="lazy" decoding="async">
+                  <img src="assets/images/portfolio/vimal-shrushti.webp" alt="Vimal Shrushti Plotting Layout Tour Preview"
+                    width="600" height="338" loading="lazy" decoding="async">
                 </div>
 
                 <!-- Active Interaction Shield -->
@@ -804,8 +878,8 @@
                   <div class="spatial-crosshair t-r"></div>
                   <div class="spatial-crosshair b-l"></div>
                   <div class="spatial-crosshair b-r"></div>
-                  <img src="tours/rajmata%20jijau%20garden/thumbnail.png" alt="PCMC Rajmata Jijau Garden Tour Preview"
-                    loading="lazy" decoding="async">
+                  <img src="assets/images/portfolio/rajmata-jijau.webp" alt="PCMC Rajmata Jijau Garden Tour Preview"
+                    width="600" height="338" loading="lazy" decoding="async">
                 </div>
 
                 <!-- Active Interaction Shield -->
@@ -858,8 +932,8 @@
                   <div class="spatial-crosshair t-r"></div>
                   <div class="spatial-crosshair b-l"></div>
                   <div class="spatial-crosshair b-r"></div>
-                  <img src="tours/rokadmal%20hanuman/thumbnail.png" alt="Rokadmal Hanuman Mandir Tour Preview"
-                    loading="lazy" decoding="async">
+                  <img src="assets/images/portfolio/rokadmal-hanuman.webp" alt="Rokadmal Hanuman Mandir Tour Preview"
+                    width="600" height="338" loading="lazy" decoding="async">
                 </div>
 
                 <!-- Active Interaction Shield -->
@@ -909,17 +983,17 @@
     <div class="footer-top reveal-block">
       <div class="footer-brand">
         <a href="index.html" class="site-logo">
-          <img src="assets/images/logo.png" alt="DigitalNest Logo" class="logo-image" loading="lazy" decoding="async">
+          <img src="assets/images/logo.webp" alt="DigitalNest Logo" class="logo-image" width="300" height="235" loading="lazy" decoding="async">
           <span class="logo-text">Digital<span class="editorial-accent">Nest</span></span>
         </a>
         <p class="footer-desc">
           Creating immersive 360° virtual tour experiences for businesses worldwide.
         </p>
-        <nav class="footer-social-nav">
+        <nav class="footer-social-nav" aria-label="Social Profiles">
           <!-- Facebook -->
           <a href="https://www.facebook.com/share/18Sb5RmuLD/" class="footer-social-link-btn" aria-label="Facebook"
             target="_blank" rel="noopener noreferrer" id="footer-social-facebook">
-            <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor">
+            <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path
                 d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.95z" />
             </svg>
@@ -927,7 +1001,7 @@
           <!-- Instagram -->
           <a href="https://www.instagram.com/digitalnest.360/" class="footer-social-link-btn" aria-label="Instagram"
             target="_blank" rel="noopener noreferrer" id="footer-social-instagram">
-            <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor">
+            <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path
                 d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
             </svg>
@@ -935,7 +1009,7 @@
           <!-- LinkedIn -->
           <a href="https://www.linkedin.com/company/digitalnest-360/" class="footer-social-link-btn" aria-label="LinkedIn"
             target="_blank" rel="noopener noreferrer" id="footer-social-linkedin">
-            <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor">
+            <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path
                 d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
             </svg>
@@ -982,11 +1056,11 @@
   </footer>
 
   <!-- Cinematic Immersive Spatial Tour Modal -->
-  <div id="spatial-tour-modal" aria-hidden="true">
+  <div id="spatial-tour-modal" role="dialog" aria-modal="true" aria-labelledby="portfolio-modal-title" aria-hidden="true">
     <div class="modal-viewport">
       <!-- Top Chrome Bar -->
       <div class="modal-chrome">
-        <span class="modal-label">Spatial Exhibition / Immersive 360 Room</span>
+        <span class="modal-label" id="portfolio-modal-title">Spatial Exhibition / Immersive 360 Room</span>
         <div class="modal-chrome-actions" style="display: flex; gap: 12px; align-items: center;">
           <a class="modal-fullscreen-btn" href="#" target="_blank" rel="noopener noreferrer">
             <span class="material-symbols-outlined" style="font-size: 14px; vertical-align: middle;">open_in_new</span>

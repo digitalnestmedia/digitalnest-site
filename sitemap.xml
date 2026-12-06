@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://digitalnest.media/</loc>
+    <image:image>
+      <image:loc>https://digitalnest.media/assets/images/cover.png</image:loc>
+      <image:title>DigitalNest — Immersive 360° Virtual Tours and Spatial Showcasing</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://digitalnest.media/assets/images/logo.png</image:loc>
+      <image:title>DigitalNest Studio Logo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://digitalnest.media/assets/images/hero_revolving_bg.png</image:loc>
+      <image:title>DigitalNest Spatial Revolving Panorama Backdrop</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://digitalnest.media/assets/images/Kashima_Pano.jpg</image:loc>
+      <image:title>Kashima Beauty Care and Spa — 360° Virtual Tour</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://digitalnest.media/assets/images/Ahinsa_Pano.jpg</image:loc>
+      <image:title>Ahinsa Institute of Ayurveda — Campus Virtual Tour</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://digitalnest.media/tours/rsv3/thumbnail.png</image:loc>
+      <image:title>Rising Spaces-Dhamne — Real Estate Layout Tour</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://digitalnest.media/portfolio.html</loc>
+    <image:image>
+      <image:loc>https://digitalnest.media/tours/SnehResort/thumbnail.png</image:loc>
+      <image:title>Sneh Resort Pune — 360° Virtual Tour</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://digitalnest.media/tours/klayschool/thumbnail.png</image:loc>
+      <image:title>Klay Pre-School Baner Pune — Virtual Campus Walkthrough</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://digitalnest.media/tours/rsv3/thumbnail.png</image:loc>
+      <image:title>Rising Spaces-Dhamne — Real Estate Layout Tour</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://digitalnest.media/tours/ROYAL%20KEYS/thumbnail.png</image:loc>
+      <image:title>Royal Keys 3BHK Sample Flat Charoli Pune — Virtual Tour</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://digitalnest.media/assets/images/Ahinsa_Pano.jpg</image:loc>
+      <image:title>Ahinsa Institute of Ayurveda — Campus Virtual Tour</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://digitalnest.media/assets/images/Kashima_Pano.jpg</image:loc>
+      <image:title>Kashima Beauty Care and Spa — Virtual Walkthrough</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://digitalnest.media/assets/images/Rajlaxmi_Pano.jpg</image:loc>
+      <image:title>Rajlaxmi Tiles and Granite — Retail Showroom Tour</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://digitalnest.media/tours/3bhk%20sample%20flat/thumbnail.png</image:loc>
+      <image:title>3BHK Premium Flat with Terrace Amenities PCMC — Virtual Tour</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://digitalnest.media/assets/images/hotel_city_center.jpg</image:loc>
+      <image:title>Hotel City Center Magarpatta Pune — Hospitality Virtual Tour</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://digitalnest.media/tours/balaji/thumbnail.png</image:loc>
+      <image:title>Balaji Lawns Shahada — Event Venue Virtual Tour</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://digitalnest.media/tours/ahinsa%20hospital/thumbnail.png</image:loc>
+      <image:title>Dr. Ratansing Munot Ayurvedic Hospital — Healthcare Facility Tour</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://digitalnest.media/tours/vimal%20shrushti%20shd/thumbnail.png</image:loc>
+      <image:title>Vimal Shrushti Plotting Shahada — Real Estate Layout Tour</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://digitalnest.media/tours/rajmata%20jijau%20garden/thumbnail.png</image:loc>
+      <image:title>PCMC Rajmata Jijau Garden — Public Park Walkthrough</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://digitalnest.media/tours/rokadmal%20hanuman/thumbnail.png</image:loc>
+      <image:title>Rokadmal Hanuman Mandir Shahada — Sacred Heritage Virtual Tour</image:title>
+    </image:image>
+  </url>
+</urlset>
+

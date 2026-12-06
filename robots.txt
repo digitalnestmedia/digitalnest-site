@@ -1,0 +1,101 @@
+# robots.txt for https://digitalnest.media/
+
+# -----------------------------------------------------------------------------
+# 1. DEFAULT ACCESS (General web crawlers)
+# -----------------------------------------------------------------------------
+User-agent: *
+Allow: /
+
+# Allow thumbnail images and visual assets required for website rendering
+Allow: /tours/*/thumbnail.png
+Allow: /assets/
+
+# Disallow deep panorama tile slices and cubemap data to conserve crawl budget (129,000+ files)
+Disallow: /tours/*/media/
+Disallow: /tours/*/locale/
+
+# -----------------------------------------------------------------------------
+# 2. WEB SEARCH CRAWLERS (Allowed for organic search indexing & ranking)
+# -----------------------------------------------------------------------------
+User-agent: Googlebot
+Allow: /
+Allow: /tours/*/thumbnail.png
+Allow: /assets/
+Disallow: /tours/*/media/
+Disallow: /tours/*/locale/
+
+User-agent: Bingbot
+Allow: /
+Allow: /tours/*/thumbnail.png
+Allow: /assets/
+Disallow: /tours/*/media/
+Disallow: /tours/*/locale/
+
+User-agent: Applebot
+Allow: /
+Allow: /tours/*/thumbnail.png
+Allow: /assets/
+Disallow: /tours/*/media/
+Disallow: /tours/*/locale/
+
+# -----------------------------------------------------------------------------
+# 3. AI SEARCH & DISCOVERY CRAWLERS (Allowed for conversational search & citations)
+# -----------------------------------------------------------------------------
+User-agent: OAI-SearchBot
+Allow: /
+Allow: /tours/*/thumbnail.png
+Allow: /assets/
+Disallow: /tours/*/media/
+Disallow: /tours/*/locale/
+
+User-agent: PerplexityBot
+Allow: /
+Allow: /tours/*/thumbnail.png
+Allow: /assets/
+Disallow: /tours/*/media/
+Disallow: /tours/*/locale/
+
+User-agent: Claude-SearchBot
+Allow: /
+Allow: /tours/*/thumbnail.png
+Allow: /assets/
+Disallow: /tours/*/media/
+Disallow: /tours/*/locale/
+
+# -----------------------------------------------------------------------------
+# 4. USER-TRIGGERED AI FETCHERS (On-demand real-time browsing on user prompt)
+# Note: Operator compliance varies by documented architecture:
+# - Anthropic documents that Claude-User respects robots.txt.
+# - OpenAI documents that ChatGPT-User is user-triggered and robots.txt may not apply to all browsing.
+# - Perplexity documents that Perplexity-User acts on direct user request and generally ignores robots.txt.
+# -----------------------------------------------------------------------------
+User-agent: Claude-User
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# -----------------------------------------------------------------------------
+# 5. AI MODEL TRAINING & EXTENDED-USE CRAWLERS
+# -----------------------------------------------------------------------------
+# Permitted for Google Gemini grounding & model-improvement uses per business approval
+User-agent: Google-Extended
+Allow: /
+
+# Blocked from foundation model training data scraping
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+# -----------------------------------------------------------------------------
+# 6. SITEMAP DECLARATION
+# -----------------------------------------------------------------------------
+Sitemap: https://digitalnest.media/sitemap.xml
